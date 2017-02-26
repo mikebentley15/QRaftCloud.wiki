@@ -1,5 +1,7 @@
 # General Coding Standards
 
+TODO: need to read [Why Google Style Guide for C++ is a deal-breaker](https://www.linkedin.com/pulse/20140503193653-3046051-why-google-style-guide-for-c-is-a-deal-breaker)
+
 We mostly adhere to the [Google C++ coding standard](https://google.github.io/styleguide/cppguide.html) with the following deviations:
 
 ### Filenames

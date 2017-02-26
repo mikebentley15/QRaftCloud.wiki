@@ -22,11 +22,41 @@ Here you should do the opposite order of includes here.  They say their order is
 
 If one of your project's .h files (say header.h) required say \<vector\>, and all files that included that header.h included \<vector\> before including header.h.  You would never know that there was a hidden dependency in header.h.  But if you reversed your include order, then you would get a compiler error, which is good.  This would lead you to fix the hidden dependency problem.
 
+### Namespaces
 
-# Context Specific Guidelines
+They are especially important for library code.  Not as important for writing applications.  Try not to go more than one layer of nested namespaces, it gets long and confusing.
 
-Our project is split into libraries and applications.
+### Exceptions
 
-## Libraries
+Since we do not have the legacy problems and inconsistency problems that Google faces, we are free to use exceptions.  So please use exceptions to handle most errors.  Rarely, if ever, should you use a return value to represent an error.  Only where it is practical and reasonable can you do so, and only in situations where ignoring the error is safe and common.
 
-## Applications
+The main reason is that exceptions are noisy by default.  Return codes are silent by default.  For many situations, you want the error to be seen, not ignored.  This is the main reason, but certainly not the only reason, for choosing exceptions over error return codes.
+
+### Function and Method names
+
+Google says the functions should start with an upper-case letter.  That should be reserved for types only.  So functions should start with a lower-case letter and be camel-case after that.
+
+* addTableEntry()
+* deleteUrl()
+* openFileOrDie()
+
+### Enumerator Class
+
+Use enumerator classes where you can.  They are much safer than the old-style enumerator as they do not pollute the namespace.
+
+### Documentation
+
+We will use Doxygen for doing documentation, so use Doxygen-style documentation.  If the name of the function/object/class is self-explanatory and extremely simple, it may be omitted.  But you should document the full contract when it is not obvious.  Example usage is also encouraged.  Feel free to use formatting tags to make the generated Doxygen friendly.
+
+You may document the class variables with Doxygen if you want, but it is not required.  It should be sparingly as the variable names should be mostly self-explanatory.
+
+When documenting code that is not publicly visible from a library, use the @internal tag.
+
+### pimpl Idiom
+
+For libraries, use the Pointer to Implementation (pimpl) idiom.  This is not required for application implementations.  Even within libraries, this is only required for public classes, not for private classes.
+
+References:
+* [KDE description of pimpl](https://en.wikibooks.org/wiki/C%2B%2B_Programming/Idioms#Pointer_To_Implementation_.28pImpl.29)
+* [How to use the Qt's PIMPL idiom](http://stackoverflow.com/questions/25250171/how-to-use-the-qts-pimpl-idiom#25250172)
+

@@ -60,3 +60,6 @@ References:
 * [KDE description of pimpl](https://en.wikibooks.org/wiki/C%2B%2B_Programming/Idioms#Pointer_To_Implementation_.28pImpl.29)
 * [How to use the Qt's PIMPL idiom](http://stackoverflow.com/questions/25250171/how-to-use-the-qts-pimpl-idiom#25250172)
 
+### Binary Compatability
+
+For libraries developed and intended for public release, care must be taken to ensure binary compatibility.  Please refer to the [KDE policies](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) for maintaining binary compatibility.
